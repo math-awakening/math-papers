@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2022 개정 〈대수〉 교과서 지수 확장 서술과 학생 설명 요구 분석 — 논문 리뷰 &amp; 수업 연찬</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #f8fafc;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --accent: #3730a3;
+      --accent-soft: #eef2ff;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      scroll-behavior: smooth;
+    }
+    .math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+    .math-upright {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-style: normal;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.8em;
+      line-height: 1.05;
+      margin: 0 0.1em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.18em;
+    }
+    .frac > span:last-child {
+      padding: 0 0.18em;
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background-color: #3730a3;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(55, 48, 163, 0.25);
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .panel-enter {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 1.5rem; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg no-print">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">복사되었습니다.</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-indigo-200 mb-3">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 px-3 py-1">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          수학교육 논문 읽기 · 2026년 12월 19일
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-1 text-emerald-200">
+          최신호 (Vol. 40, No. 3) · 오픈 액세스
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug">
+        2022 개정 교육과정 〈대수〉 교과서의<br class="hidden sm:inline"> 지수 확장 서술과 학생 설명 요구 분석
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-slate-300 font-normal">
+        Analysis of exponent extension descriptions and student explanation requirements in Algebra textbooks under the 2022 revised curriculum
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="user-check" class="w-4 h-4 text-indigo-300"></i> 김주희 (충남고등학교 교사)</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="building-2" class="w-4 h-4 text-indigo-300"></i> 한국수학교육학회 『수학교육 논문집』</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-indigo-300"></i> 2026. 09. 30 발행 · pp. 705–730</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- [최우선 배치] 참고 원문 및 검증 정보 -->
+    <section aria-label="참고 원문 및 검증 정보" class="card p-5 sm:p-6 border-l-4 border-l-indigo-700 bg-white">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </span>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 정보</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="space-y-2 rounded-xl bg-slate-50 p-4 border border-slate-100">
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">학회 / 학술지</span>
+            <span class="text-slate-800">한국수학교육학회 / 『수학교육 논문집』 (Communications of Mathematical Education, 시리즈 E, KCI 등재)</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">권·호 / 쪽수</span>
+            <span class="text-slate-800">제40집 제3호 (2026년 9월 30일 발행), pp. 705–730</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">저자 / 소속</span>
+            <span class="text-slate-800">김주희 (충남고등학교 교사)</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">심사 이력</span>
+            <span class="text-slate-800 text-xs leading-relaxed">접수 2026.07.14 · 수정 2026.08.05 · 게재확정 2026.08.29</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">분류 / 주제어</span>
+            <span class="text-slate-700 text-xs leading-relaxed">MSC2020: 97U20, 97E50, 97H20 · 지수의 확장, 유리수 지수, 실수 지수, 대수 교과서, 학생 설명 요구</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-center gap-3 rounded-xl bg-indigo-50/60 p-4 border border-indigo-100">
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-indigo-900">공식 원문 열람 및 무료 PDF 다운로드</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.jksmee.org/journal/download_pdf.php?doi=10.7468/jksmee.2026.40.3.705" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-800 shadow-sm">
+                <i data-lucide="file-down" class="w-4 h-4"></i> 원문 PDF 직접 받기
+              </a>
+              <a href="https://www.jksmee.org/journal/view.html?uid=1213&vmd=Full" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-indigo-200 px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-50">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> 학술지 상세 페이지
+              </a>
+              <a href="https://doi.org/10.7468/jksmee.2026.40.3.705" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                DOI: 10.7468/jksmee.2026.40.3.705
+              </a>
+              <a href="https://koreascience.kr/journal/SHGHFM/v40n3.page;?&lang=en" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                KoreaScience 권호 목록
+              </a>
+            </div>
+            <div class="pt-1 text-xs text-slate-600 flex items-center justify-between gap-2">
+              <span class="truncate">검색 키워드: <code class="bg-white px-1.5 py-0.5 rounded border border-indigo-100 text-indigo-900">김주희 2022 개정 교육과정 대수 지수 확장</code></span>
+              <button id="btn-copy-citation" class="no-print shrink-0 text-indigo-700 font-semibold hover:underline">서지 복사</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav aria-label="섹션 탐색" class="sticky top-2 z-30 no-print">
+      <div class="card p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar bg-white/95 backdrop-blur">
+        <button data-tab="overview" class="tab-btn active shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4"></i> 개요 &amp; 핵심 논리
+        </button>
+        <button data-tab="textbooks" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="library" class="w-4 h-4"></i> 교과서 6종 비교
+        </button>
+        <button data-tab="errorlab" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="flask-conical" class="w-4 h-4"></i> 오류·반례 탐구실
+        </button>
+        <button data-tab="approx" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="trending-up" class="w-4 h-4"></i> 실수 지수 근사 실험
+        </button>
+        <button data-tab="curriculum" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="git-compare" class="w-4 h-4"></i> 2015 vs 2022 &amp; 시사점
+        </button>
+        <button data-tab="checklist" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> 수업 적용 체크리스트
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: Overview & Core Logic -->
+    <div id="tab-overview" class="tab-panel space-y-6 panel-enter">
+
+      <!-- KPI / Snapshot Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">주 분석 교과서</p>
+          <p class="mt-1 text-2xl font-bold text-indigo-800">6종 전종</p>
+          <p class="mt-1 text-xs text-slate-600">2022 개정 〈대수〉 검정교과서</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">보조 비교 교과서</p>
+          <p class="mt-1 text-2xl font-bold text-slate-900">9종 전종</p>
+          <p class="mt-1 text-xs text-slate-600">2015 개정 〈수학Ⅰ〉 학생 설명 요구</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">핵심 분석 축</p>
+          <p class="mt-1 text-2xl font-bold text-emerald-700">2개 축 · 3단위</p>
+          <p class="mt-1 text-xs text-slate-600">서술상 정당화 vs 학생 설명 요구</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">타당성 점검</p>
+          <p class="mt-1 text-2xl font-bold text-amber-700">현직 교사 2인</p>
+          <p class="mt-1 text-xs text-slate-600">서면 검토 및 Zoom 협의 보완</p>
+        </div>
+      </div>
+
+      <!-- Why this paper + Achievement Standard Shift -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <article class="card p-5 sm:p-6 lg:col-span-7 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
+            이 논문을 고른 이유와 핵심 문제의식
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-700">
+            고등학교 수학 〈대수〉의 첫 단원 ‘지수의 확장’은 교사가 매년 가르치면서도 은근히 논리적 부담을 느끼는 단원입니다.
+            <span class="math">a</span><sup>3</sup>은 “<span class="math">a</span>를 세 번 곱한다”로 직관적 설명이 가능하지만,
+            <span class="math">a</span><sup>1/2</sup>이나 <span class="math">a</span><sup>√2</sup>는 반복곱셈으로 설명되지 않습니다.
+            현직 고등학교 교사(충남고 김주희)가 집필한 이 최신 논문(2026년 9월 발행)은 2022 개정 교육과정 〈대수〉 교과서 전종(6종)이
+            이 확장 과정을 어떻게 정당화하고, 새로 강조된 <strong>‘설명할 수 있다’</strong>는 성취기준을 실제 활동과 문항에서 어떻게 구현하는지 꼼꼼하게 해부합니다.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">2015 개정 〈수학Ⅰ〉 (p. 63)</p>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                “지수가 유리수, 실수까지 확장될 수 있음을 <strong>이해한다</strong>.”
+              </p>
+            </div>
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">2022 개정 〈대수〉 [12대수01-02] (p. 100)</p>
+              <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed">
+                “지수가 유리수, 실수까지 확장될 수 있음을 이해하고, 이를 <strong>설명할 수 있다</strong>.”
+              </p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm space-y-2">
+            <p class="font-semibold text-indigo-300">논문의 2가지 핵심 연구문제</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-200 leading-relaxed">
+              <li>2022 개정 〈대수〉 교과서는 정수 → 유리수 → 실수 지수 확장 과정을 어떤 <strong>서술 구조와 서술상 정당화 방식</strong>으로 제시하는가?</li>
+              <li>유리수 지수의 정의, 밑 조건(<span class="math">a</span> &gt; 0), 지수법칙 적용 범위, 실수 지수의 직관적 도입에 대해 <strong>학생에게 무엇을 설명하도록 요구</strong>하는가?</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- Exponent Extension Flow Diagram -->
+        <aside class="card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <span class="w-1.5 h-5 bg-emerald-600 rounded-full"></span>
+              지수 확장의 논리 전개 흐름도
+            </h2>
+            <p class="text-xs text-slate-500 mb-4">6종 교과서 공통 구조(논문 그림 Ⅲ-1 및 표 Ⅲ-2 재구성)</p>
+
+            <div class="space-y-2.5">
+              <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center">1</span>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">거듭제곱과 거듭제곱근</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5">자연수 지수(반복곱셈) 및 양의 <span class="math">n</span>제곱근 성질 선행 제시</p>
+                </div>
+              </div>
+              <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+
+              <div class="flex items-start gap-3 rounded-xl border border-indigo-200 bg-indigo-50/70 p-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-indigo-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+                <div>
+                  <p class="text-xs font-bold text-indigo-950">정수 지수 <span class="math-upright ml-1">(밑: <span class="math">a</span> ≠ 0)</span></p>
+                  <p class="text-[11px] text-indigo-900/80 mt-0.5">법칙 <span class="math">a<sup>m</sup>a<sup>n</sup> = a<sup>m+n</sup></span> 보존 → <span class="math">a</span><sup>0</sup> = 1, <span class="math">a</span><sup>−<span class="math">n</span></sup> = 1/<span class="math">a<sup>n</sup></span></p>
+                </div>
+              </div>
+              <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+
+              <div class="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center">3</span>
+                <div>
+                  <p class="text-xs font-bold text-emerald-950">유리수 지수 <span class="math-upright ml-1">(밑: <span class="math">a</span> &gt; 0)</span></p>
+                  <p class="text-[11px] text-emerald-900/80 mt-0.5">법칙 (<span class="math">a<sup>p</sup></span>)<sup><span class="math">q</span></sup> = <span class="math">a<sup>pq</sup></span> 보존 → <span class="math">a</span><sup><span class="math">m/n</span></sup> = <span class="math-upright"><sup><span class="math">n</span></sup>√</span><span class="math">a<sup>m</sup></span> (정당화·근호 연결)</p>
+                </div>
+              </div>
+              <div class="flex justify-center text-slate-400"><i data-lucide="arrow-down" class="w-4 h-4"></i></div>
+
+              <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                <div>
+                  <p class="text-xs font-bold text-amber-950">실수 지수 → 지수함수 도입 <span class="math-upright ml-1">(밑: <span class="math">a</span> &gt; 0)</span></p>
+                  <p class="text-[11px] text-amber-900/80 mt-0.5">유리수 근사·표로 <strong>직관적 수용</strong> → 모든 실수 <span class="math">x</span>에서 <span class="math">a<sup>x</sup></span> 유일 정의 전제</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+            핵심 전환점: 정수·유리수 지수는 <strong>형식불역(법칙 보존)</strong> 중심이지만, 실수 지수는 <strong>근사에 의한 직관적 수용</strong>으로 성격이 바뀝니다.
+          </p>
+        </aside>
+      </div>
+
+      <!-- Analysis Axes + Chart 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="card p-5 sm:p-6 lg:col-span-6">
+          <h3 class="text-base font-bold text-slate-900 mb-1">2022 개정 〈대수〉 6종 교과서 유형별 분포</h3>
+          <p class="text-xs text-slate-500 mb-4">논문 Ⅲ장(표 Ⅲ-3, Ⅲ-5, Ⅲ-6 및 본문)에서 확인된 교과서 종수 (최대 6종)</p>
+          <div class="relative h-72">
+            <canvas id="textbookFeatureChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">분석 기준: 2개 축과 3개 분석 단위</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                  <th class="py-2 px-3 font-semibold">분석 축</th>
+                  <th class="py-2 px-3 font-semibold">주요 하위 범주</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-800 whitespace-nowrap align-top">축 1.<br>서술 구조와<br>서술상 정당화</td>
+                  <td class="py-2.5 px-3 leading-relaxed">
+                    확장 순서 · 정수 지수 정의 · 유리수 지수 정의와 근호 표현 연결 · 지수법칙 보존 논리 · 밑 조건(<span class="math">a</span>≠0, <span class="math">a</span>&gt;0)과 적용 범위 · 실수 지수 직관적 도입 · 지수함수 도입부 연결
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-800 whitespace-nowrap align-top">축 2.<br>학생에게<br>요구되는 설명</td>
+                  <td class="py-2.5 px-3 leading-relaxed">
+                    정의의 필요성 설명 · 밑 조건의 의미 설명 · 지수법칙 적용 가능 여부 근거 설명 · 오류·반례 분석 · 풀이 비교와 조건 점검 · 지수 범위별 조건 비교 · 실수 지수 직관적 도입 설명
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-3.5 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-indigo-900">분석 단위의 엄격한 기준:</strong>
+            단순 계산 결과만 구하는 문항은 ‘적용 활동’으로 분류하고, 판단 결과와 함께 <strong>말·식·예·반례로 이유나 근거를 제시</strong>하도록 요구한 장면만 ‘학생 설명 요구’에 포함했습니다.
+          </div>
+          <div class="text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-900">한 줄 결론:</strong>
+            6종 모두 정의의 필요성은 주로 <em>교과서 본문 서술</em>로 처리했고, 학생에게 요구하는 설명은 주로 <em><span class="math">a</span> &gt; 0 밑 조건 점검과 지수법칙 오류 분석</em>에 집중되어 있었습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 6 Textbooks Comparison -->
+    <div id="tab-textbooks" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">2022 개정 〈대수〉 검정교과서 6종 전종 비교</h2>
+            <p class="text-xs text-slate-500 mt-0.5">논문 〈표 Ⅱ-1〉, 〈표 Ⅱ-2〉, 〈표 Ⅲ-3〉, 〈표 Ⅲ-5〉, 〈표 Ⅲ-6〉 기반</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print" id="textbook-filters">
+            <button data-filter="all" class="tb-filter-btn rounded-full bg-indigo-700 text-white px-3 py-1 text-xs font-semibold">전체 6종</button>
+            <button data-filter="unit" class="tb-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">단위분수 단계적 정의</button>
+            <button data-filter="error" class="tb-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">반례·오류 분석</button>
+            <button data-filter="tech" class="tb-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">공학도구 / 조건비교</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[760px]">
+            <thead>
+              <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-600">
+                <th class="py-2.5 px-3 font-bold">코드 / 출판사 (대표저자)</th>
+                <th class="py-2.5 px-3 font-bold">분석 범위 (지수 확장 / 함수 도입)</th>
+                <th class="py-2.5 px-3 font-bold">유리수 지수 정의</th>
+                <th class="py-2.5 px-3 font-bold">실수 지수 예시</th>
+                <th class="py-2.5 px-3 font-bold">밑 조건 · 학생 설명 요구 장면</th>
+              </tr>
+            </thead>
+            <tbody id="textbook-tbody" class="divide-y divide-slate-100 text-slate-700">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtle but important gap highlighted in paper -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-5 border-l-4 border-l-emerald-600">
+          <h3 class="text-sm font-bold text-emerald-900 mb-2">주목할 특징 ① C교과서 (미래엔) — 단계적 정의</h3>
+          <p class="text-xs leading-relaxed text-slate-700">
+            다른 5종(A, B, D, E, F)이 <span class="math">a<sup>m/n</sup></span> = <sup><span class="math">n</span></sup>√<span class="math">a<sup>m</sup></span>을 곧바로 제시하는 데 비해,
+            C교과서는 단위분수 지수 <span class="math">a</span><sup>1/<span class="math">n</span></sup> = <sup><span class="math">n</span></sup>√<span class="math">a</span>를 먼저 정의한 뒤
+            <span class="math">a<sup>m/n</sup></span> = <sup><span class="math">n</span></sup>√<span class="math">a<sup>m</sup></span> = (<sup><span class="math">n</span></sup>√<span class="math">a</span>)<sup><span class="math">m</span></sup>으로 연결하여 동치 표현 간 관계와 정의의 단계를 명시적으로 드러냅니다.
+          </p>
+        </div>
+        <div class="card p-5 border-l-4 border-l-amber-500">
+          <h3 class="text-sm font-bold text-amber-900 mb-2">주목할 특징 ② E교과서 (지학사) — 공학도구 &amp; 조건 비교</h3>
+          <p class="text-xs leading-relaxed text-slate-700">
+            E교과서는 유일하게 스프레드시트 기능을 활용해 √2에 가까워지는 유리수 지수와 3<sup><span class="math">x</span></sup>의 값을 학생이 직접 확인하도록 설계했습니다.
+            또한 오류 분석 대신 <strong>지수 범위별(양의 정수→정수→유리수→실수) 밑 조건 변화</strong>를 학생 대화 형식으로 정리하게 하여 조건을 구조적으로 비교하게 합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="card p-4 bg-slate-50 border-slate-200 text-xs text-slate-600 leading-relaxed">
+        <strong class="text-slate-800">6종 공통의 미개척 지점 (정의의 잘 정의됨, well-definedness):</strong>
+        <span class="math">m/n = mp/np</span>일 때 <span class="math">a<sup>m/n</sup> = a<sup>mp/np</sup></span>가 같은 값을 가져야 한다는 표현 독립성 문제는 6종 교과서 모두 독립 과제로 다루지 않았습니다. 심화 탐구나 우수 학생 대상 토론 주제로 활용하기 매우 좋은 지점입니다.
+      </div>
+    </div>
+
+    <!-- TAB 3: Interactive Error Analysis Lab -->
+    <div id="tab-errorlab" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-slate-900">오류·반례 탐구실 (교과서 대표 문항 인터랙티브)</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            논문 〈표 Ⅲ-6〉에 실린 실제 교과서 오류·모순 사례를 선택해, 수업에서 단계별로 공개하듯 <strong>오류 지점 → 수학적 원인 → 추천 발문</strong>을 확인해 보세요.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5" id="error-case-tabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="error-case-view" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Interactive Real Exponent Rational Approximation Explorer -->
+    <div id="tab-approx" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">실수 지수 유리수 근사 실험실</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              6종 교과서 모두 표와 유리수 근사로 <span class="math">2<sup>√2</sup></span> (B, D, F) 또는 <span class="math">3<sup>√2</sup></span> (A, C, E)를 직관적으로 도입합니다. 직접 밑과 근사 자릿수를 바꿔 수렴 양상을 확인해 보세요.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl bg-slate-100 p-1 no-print">
+            <button id="base-2-btn" class="rounded-lg bg-white shadow-sm px-3 py-1.5 text-xs font-bold text-indigo-800">밑 a = 2 (B, D, F)</button>
+            <button id="base-3-btn" class="rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900">밑 a = 3 (A, C, E)</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4 flex flex-wrap items-center gap-4">
+          <div class="flex-1 min-w-[200px]">
+            <label for="approx-slider" class="block text-xs font-semibold text-indigo-900 mb-1.5">
+              유리수 근사 단계: <span id="approx-step-label" class="font-bold text-indigo-700">6단계 (소수 5자리)</span>
+            </label>
+            <input id="approx-slider" type="range" min="1" max="6" value="6" class="w-full accent-indigo-700 cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+              <span>1</span><span>1.4</span><span>1.41</span><span>1.414</span><span>1.4142</span><span>1.41421</span>
+            </div>
+          </div>
+          <div class="rounded-xl bg-white border border-indigo-200 px-4 py-2.5 text-right min-w-[160px]">
+            <p class="text-[11px] text-slate-500">현재 근삿값 / 참값 근사</p>
+            <p id="approx-current-val" class="text-lg font-bold text-indigo-800 font-mono">2.66514</p>
+            <p id="approx-error-val" class="text-[11px] text-emerald-700 font-mono">오차: 0.00000</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 relative h-72 rounded-xl border border-slate-200 bg-white p-3">
+            <canvas id="rationalApproxChart"></canvas>
+          </div>
+          <div class="lg:col-span-5 overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold">유리수 지수 <span class="math">r<sub>n</sub></span></th>
+                  <th class="py-2 px-3 font-semibold text-right"><span id="table-base-header"><span class="math">2<sup>r<sub>n</sub></sup></span></span></th>
+                  <th class="py-2 px-3 font-semibold text-right">증가폭</th>
+                </tr>
+              </thead>
+              <tbody id="approx-tbody" class="divide-y divide-slate-100 font-mono text-slate-700">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-1.5 text-xs text-amber-950 leading-relaxed">
+          <p class="font-bold flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i> 교과서가 직관적으로 유보하고 이후 지수함수에서 전제하는 3가지 수학적 사실 (논문 표 Ⅲ-4)</p>
+          <ul class="list-disc list-inside space-y-1 text-amber-900">
+            <li><strong>수렴값의 존재와 유일성:</strong> <span class="math">r<sub>n</sub> → x</span>일 때 수열 {<span class="math">a<sup>r<sub>n</sub></sup></span>}이 실제로 하나의 실수에 수렴하는가?</li>
+            <li><strong>근사열 선택의 독립성:</strong> <span class="math">x</span>로 수렴하는 다른 유리수열 {<span class="math">s<sub>n</sub></span>}(예: 위에서 내려오는 근사열 1.5, 1.42, 1.415, …)을 택해도 같은 값에 도달하는가?</li>
+            <li><strong>실수 지수법칙 및 연속 연결:</strong> 정의된 <span class="math">a<sup>x</sup></span>에서 지수법칙이 여전히 성립하고, 표의 점을 매끄러운 곡선으로 연결할 수 있는가?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: 2015 vs 2022 & Pedagogical Implications -->
+    <div id="tab-curriculum" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">2015 개정 〈수학Ⅰ〉 9종 보조 비교 결과</h2>
+        <p class="text-xs text-slate-500 mb-4">
+          2022 개정 성취기준에 ‘설명할 수 있다’가 새로 명시되었지만, 오류 찾기·풀이 비교·조건 비교 유형 자체는 2015 개정 교과서 일부에서도 이미 존재했습니다(논문 〈표 Ⅲ-7〉).
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-600">
+                <th class="py-2.5 px-3 font-bold">코드 / 교과서</th>
+                <th class="py-2.5 px-3 font-bold">학생 설명 요구 장면</th>
+                <th class="py-2.5 px-3 font-bold">요구되는 설명</th>
+                <th class="py-2.5 px-3 font-bold">2022 교과서와의 관계</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2 px-3 font-semibold">15A (교학사)</td><td class="py-2 px-3">2 = −2로 이어지는 계산 과정</td><td class="py-2 px-3">처음으로 잘못된 부분과 까닭 설명</td><td class="py-2 px-3">2022 오류 분석 활동과 유사</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">15B (금성)</td><td class="py-2 px-3">3<sup>2</sup> = −3<sup>2</sup>, 2 = −2 계산 과정</td><td class="py-2 px-3">등호가 성립하지 않는 부분과 이유</td><td class="py-2 px-3">모순을 통한 법칙 적용 판단</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">15C (동아)</td><td class="py-2 px-3">거듭제곱근 성질 오용 계산</td><td class="py-2 px-3">잘못된 부분을 찾아 고치기</td><td class="py-2 px-3">근호·지수 변환 조건 점검 연결</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">15D, 15E (미래엔·비상)</td><td class="py-2 px-3">두 학생의 풀이 비교</td><td class="py-2 px-3">잘못된 풀이와 그 이유 설명</td><td class="py-2 px-3">2022 풀이 비교 활동과 유사</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">15F (좋은책신사고)</td><td class="py-2 px-3">지수 범위별 밑 조건 설명</td><td class="py-2 px-3">범위 확장 시 밑 조건 변화 이유</td><td class="py-2 px-3">2022 조건 비교(E)와 직접 연결</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">15H, 15I (천재교과서·교육)</td><td class="py-2 px-3">오류 찾기 또는 반례 설명</td><td class="py-2 px-3">주장·풀이가 성립하지 않는 이유</td><td class="py-2 px-3">반례를 통한 명제 판단 활동 연결</td></tr>
+              <tr class="bg-slate-50/70 text-slate-500"><td class="py-2 px-3 font-semibold">15G (지학사)</td><td class="py-2 px-3">해당 장면 없음</td><td class="py-2 px-3">—</td><td class="py-2 px-3">비교 가능한 설명 요구 미확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Pedagogical Implications -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-5 space-y-2">
+          <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-800 px-2.5 py-0.5 text-[11px] font-bold">시사점 1 · 정의의 필요성</span>
+          <h3 class="text-sm font-bold text-slate-900">“본문 읽기”에서 “학생이 직접 도출 설명하기”로</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            정의가 먼저 제시된 뒤 확인만 시키기보다, (<span class="math">a</span><sup>1/<span class="math">n</span></sup>)<sup><span class="math">n</span></sup> = <span class="math">a</span>가 유지되려면 <span class="math">a</span><sup>1/<span class="math">n</span></sup>을 어떻게 약속해야 할지 학생이 먼저 추론하고 말로 연결하게 해야 합니다.
+          </p>
+        </div>
+        <div class="card p-5 space-y-2">
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-800 px-2.5 py-0.5 text-[11px] font-bold">시사점 2 · 밑 조건의 의미</span>
+          <h3 class="text-sm font-bold text-slate-900">‘공식 옆의 제약’이 아니라 ‘일관된 정의역의 경계’로</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <span class="math">a</span> &gt; 0 조건을 개별 오류 방지 팁으로만 외우게 하지 말고, 지수 범위 확장에 따라 정의와 법칙을 모순 없이 유지하기 위한 일반적 조건 변화 구조로 이해시켜야 합니다.
+          </p>
+        </div>
+        <div class="card p-5 space-y-2">
+          <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">시사점 3 · 직관의 경계 안내</span>
+          <h3 class="text-sm font-bold text-slate-900">실수 지수의 직관적 유보 사실을 투명하게 짚어 주기</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            엄밀한 해석학 증명을 요구할 수는 없지만, “수렴값의 존재·유일성과 근사열 독립성을 직관적으로 받아들이며, 이 전제 위에서 지수함수 <span class="math">y = a<sup>x</sup></span>가 정의된다”는 연결 고리는 안내할 필요가 있습니다.
+          </p>
+        </div>
+        <div class="card p-5 space-y-2">
+          <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 text-rose-800 px-2.5 py-0.5 text-[11px] font-bold">시사점 4 · 핵심 발문의 전환</span>
+          <h3 class="text-sm font-bold text-slate-900">“계산하라” 대신 “왜 그렇게 정의해야 하는가”</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            연구자 본인이 현직 고교 교사로서 강조하듯, 교과서에 설명 요구 문항이 있어도 수업에서 교사 설명으로 대체되면 의미가 약해집니다. 발문 중심의 담론으로 성취기준을 실현해야 합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Research Limitations -->
+      <div class="card p-4 bg-slate-50 border-slate-200 text-xs text-slate-600 leading-relaxed">
+        <strong class="text-slate-800">연구의 한계 및 후속 연구 제안:</strong>
+        본 연구는 학생용 교과서 텍스트 분석에 한정되어 있어 실제 교실 수업에서의 교사 발화나 학생의 개념 이해 수준은 다루지 못했습니다. 또한 2015 교과서 비교는 활동 유형의 유무 확인에 초점을 두어 빈도나 비중 변화까지는 판단할 수 없으며, 로그함수·미적분(연속성과 변화율)으로 이어지는 종단적 분석은 후속 과제로 남아 있습니다.
+      </div>
+    </div>
+
+    <!-- TAB 6: Teacher Classroom & PLC Checklist -->
+    <div id="tab-checklist" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <section class="card p-5 sm:p-6 lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">수업 설계·연찬 셀프 체크리스트</h2>
+              <p class="text-xs text-slate-500 mt-0.5">체크 상태는 이 브라우저에 자동 저장됩니다.</p>
+            </div>
+            <button id="btn-reset-checklist" class="no-print text-xs font-medium text-slate-500 hover:text-rose-600">초기화</button>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="checklist-progress-text" class="text-xs font-semibold text-indigo-800">0 / 6 완료</p>
+
+          <div id="checklist-items" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <aside class="card p-5 sm:p-6 lg:col-span-5 space-y-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-square-quote" class="w-4 h-4 text-indigo-700"></i>
+            수업에 바로 쓰는 핵심 발문 카드
+          </h3>
+          <div id="prompt-cards" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-3">
+    <span>출처: 김주희 (2026), 『수학교육 논문집』, 40(3), 705–730 · 한국수학교육학회 (CC/Open Access)</span>
+    <span>고등학교 수학 교사 자기계발 및 교과 연찬용 인터랙티브 리뷰</span>
+  </footer>
+
+  <script>
+    // 1. Grounded Data
+    const textbooks = [
+      {
+        code: "A",
+        publisher: "YBM",
+        authors: "류희찬 외 (2025)",
+        extPages: "pp. 13–27",
+        fnPages: "pp. 41–44",
+        defType: "core",
+        defLabel: "유리수 지수 중심",
+        realEx: "3^√2",
+        tech: false,
+        errMethod: "error",
+        scene: "a = −2에서 a^(m/n) = ⁿ√(a^m) 불일치, {(-2)^4}^(3/4) 풀이 비교",
+        req: "모순 상황을 제시하고 음의 밑에서 유리수 지수법칙을 적용할 수 없는 이유 설명"
+      },
+      {
+        code: "B",
+        publisher: "동아출판",
+        authors: "고호경 외 (2025)",
+        extPages: "pp. 12–24",
+        fnPages: "pp. 42–44",
+        defType: "core",
+        defLabel: "유리수 지수 중심",
+        realEx: "2^√2",
+        tech: false,
+        errMethod: "error",
+        scene: "a < 0, Q&A, √((-2)^6)의 풀이 비교",
+        req: "옳은 풀이를 판단하고 밑이 음수일 때 지수법칙이 제한되는 이유 설명"
+      },
+      {
+        code: "C",
+        publisher: "미래엔",
+        authors: "황선욱 외 (2025)",
+        extPages: "pp. 14–24",
+        fnPages: "pp. 42–44",
+        defType: "unit",
+        defLabel: "단위분수 단계적 정의",
+        realEx: "3^√2",
+        tech: false,
+        errMethod: "error",
+        scene: "5 = (5^2)^(1/2) = {(-5)^2}^(1/2) = (-5)^1 = −5 오류",
+        req: "잘못된 단계와 지수법칙 적용 전제가 성립하지 않는 이유 설명"
+      },
+      {
+        code: "D",
+        publisher: "비상교육",
+        authors: "김원경 외 (2025)",
+        extPages: "pp. 13–22",
+        fnPages: "pp. 38–40",
+        defType: "core",
+        defLabel: "유리수 지수 중심",
+        realEx: "2^√2",
+        tech: false,
+        errMethod: "error",
+        scene: "{(-3)^2}^(3/2)을 (−3)^3으로 계산하는 오류",
+        req: "모순 상황을 제시하고 지수법칙 적용 전 확인해야 할 밑 조건 설명"
+      },
+      {
+        code: "E",
+        publisher: "지학사",
+        authors: "장경윤 외 (2025)",
+        extPages: "pp. 13–23",
+        fnPages: "pp. 38–40",
+        defType: "core",
+        defLabel: "유리수 지수 중심",
+        realEx: "3^√2 + 스프레드시트",
+        tech: true,
+        errMethod: "compare",
+        scene: "지수 범위별 밑 조건 변화 학생 대화 활동",
+        req: "정수 지수 a≠0, 유리수·실수 지수 a>0이 필요한 이유를 예시로 설명"
+      },
+      {
+        code: "F",
+        publisher: "천재교과서",
+        authors: "전인태 외 (2025)",
+        extPages: "pp. 14–23",
+        fnPages: "pp. 37–38",
+        defType: "core",
+        defLabel: "유리수 지수 중심",
+        realEx: "2^√2",
+        tech: false,
+        errMethod: "error",
+        scene: "√((-5)^6) = (-5)^3 오답 분석",
+        req: "근호 표현과 유리수 지수 표현 변환에서 필요한 밑 조건 설명"
+      }
+    ];
+
+    const errorCases = [
+      {
+        id: "C",
+        title: "C교과서 (미래엔) · 5 = −5 역설",
+        expr: "5 = (5²)<sup>1/2</sup> = {(−5)²}<sup>1/2</sup> = (−5)<sup>2 × 1/2</sup> = (−5)<sup>1</sup> = −5",
+        fault: "등식 {(−5)²}<sup>1/2</sup> = (−5)<sup>2 × 1/2</sup> 단계",
+        reason: "지수법칙 (a<sup>r</sup>)<sup>s</sup> = a<sup>rs</sup>를 유리수 지수에서 적용하려면 밑 a > 0 조건이 충족되어야 합니다. 여기서는 밑이 −5(< 0)이므로 지수법칙을 그대로 적용할 수 없습니다. {(−5)²}<sup>1/2</sup> = 25<sup>1/2</sup> = √25 = 5로 계산해야 합니다.",
+        prompt: "“만약 이 계산에서 지수법칙을 써도 된다고 허용하면 수학 전체에 어떤 문제가 생길까요? 지수법칙을 쓰기 전에 반드시 먼저 체크해야 할 조건은 무엇인가요?”"
+      },
+      {
+        id: "D",
+        title: "D교과서 (비상교육) · {(−3)²}<sup>3/2</sup> 오류",
+        expr: "{(−3)²}<sup>3/2</sup> = (−3)<sup>2 × 3/2</sup> = (−3)<sup>3</sup> = −27",
+        fault: "{(−3)²}<sup>3/2</sup> → (−3)<sup>2 × 3/2</sup> 변환 단계",
+        reason: "유리수 지수 3/2가 포함된 식에서 밑 −3이 음수이므로 지수의 곱 법칙을 적용할 수 없습니다. 괄호 안의 (−3)² = 9(> 0)로 먼저 바꾼 뒤 9<sup>3/2</sup> = 3<sup>3</sup> = 27로 구해야 합니다.",
+        prompt: "“두 학생 중 한 명은 (−3)²을 먼저 9로 바꿨고, 다른 한 명은 지수부터 곱했습니다. 왜 결과가 달라졌고, 어느 순간에 규칙의 전제가 깨졌나요?”"
+      },
+      {
+        id: "F",
+        title: "F교과서 (천재교과서) · √((−5)⁶) 오답",
+        expr: "√((−5)⁶) = ((−5)⁶)<sup>1/2</sup> = (−5)<sup>3</sup> = −125",
+        fault: "((−5)⁶)<sup>1/2</sup> → (−5)<sup>3</sup> 변환 단계",
+        reason: "√((−5)⁶)은 양의 제곱근을 뜻하므로 반드시 양수여야 합니다. 밑이 −5로 음수인 상태에서 근호 표현을 유리수 지수로 바꾸어 지수법칙을 적용했기 때문에 부호 모순이 발생했습니다. (−5)⁶ = 5⁶임을 먼저 이용해야 합니다.",
+        prompt: "“근호 기호 √ 는 항상 어떤 부호의 값을 나타내나요? 유리수 지수 a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>) 공식을 쓰기 전에 밑이 음수일 때 확인해야 할 점은 무엇인가요?”"
+      },
+      {
+        id: "A",
+        title: "A교과서 (YBM) · a = −2 불일치",
+        expr: "a = −2일 때: a<sup>2/4</sup> vs a<sup>1/2</sup>,  그리고 {(−2)⁴}<sup>3/4</sup>의 계산",
+        fault: "밑 a < 0에서 기약분수 여부·근호 변환의 불일치",
+        reason: "유리수 지수를 모든 유리수에 대해 모순 없이 정의하고 2/4 = 1/2처럼 같은 유리수에서 같은 값이 나오도록 하려면, 음의 밑에서 짝수 거듭제곱근이 실수로 정의되지 않거나 부호가 충돌하는 문제를 피해야 합니다. 따라서 일반적으로 a > 0이 요구됩니다.",
+        prompt: "“a = −2일 때 (−2)<sup>1/2</sup>은 실수인가요? 그렇다면 (−2)<sup>2/4</sup> = ⁴√((−2)²) = √2와 같다고 말할 수 있을까요?”"
+      }
+    ];
+
+    const checklistData = [
+      { id: "c1", text: "자연수 지수의 ‘반복곱셈’ 의미가 정수·유리수·실수 지수에서 왜 한계를 갖는지 도입 질문으로 열었다." },
+      { id: "c2", text: "a^(1/n) = ⁿ√a 정의를 바로 암기시키지 않고, (a^(1/n))^n = a를 보존하려면 어떻게 약속해야 할지 학생이 먼저 추론하게 했다." },
+      { id: "c3", text: "정수 지수(a ≠ 0)에서 유리수·실수 지수(a > 0)로 넘어갈 때 밑 조건이 강화되는 이유를 표나 대화로 비교하게 했다." },
+      { id: "c4", text: "오류·반례 분석 문항에서 ‘정답 찾기’에 그치지 않고, 깨진 전제와 이유를 학생의 말·식으로 설명하게 했다." },
+      { id: "c5", text: "실수 지수를 유리수 근사로 도입할 때, 수렴값 존재·유일성과 근사열 독립성을 직관적으로 받아들인다는 점을 안내했다." },
+      { id: "c6", text: "지수함수 y = a^x의 그래프 도입 시 표의 점을 매끄럽게 연결하는 과정이 앞 단원의 직관적 수용을 전제하고 있음을 연결해 짚었다." }
+    ];
+
+    const promptCards = [
+      {
+        tag: "정의 도출 발문",
+        text: "“지수법칙 (a^(m/n))^n = a^m이 유리수 지수에서도 그대로 성립하려면, 우리는 a^(m/n)을 무엇이라고 약속하는 것이 가장 자연스러울까요?”"
+      },
+      {
+        tag: "밑 조건 비교 발문",
+        text: "“지수의 범위가 자연수 → 정수 → 유리수 → 실수로 넓어질 때, 밑 a에 허용되는 범위는 오히려 어떻게 좁아지나요? 그 이유는 무엇인가요?”"
+      },
+      {
+        tag: "표현 독립성 심화",
+        text: "“1/2과 2/4는 같은 유리수입니다. 밑이 양수일 때 a^(1/2)과 a^(2/4)가 항상 같은 값을 갖는다는 것을 거듭제곱근의 성질로 설명해 볼 수 있을까요?”"
+      },
+      {
+        tag: "실수 지수 연결 발문",
+        text: "“우리는 2^√2를 1, 1.4, 1.41, 1.414…로 근사해 받아들였습니다. 이 사실이 다음 단원 지수함수 y = 2^x를 ‘모든 실수에서 정의된 함수’라고 부르는 데 어떤 역할을 할까요?”"
+      }
+    ];
+
+    // 2. Utility Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("복사를 지원하지 않는 환경입니다.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 3. Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tabPanels.forEach(p => {
+          if (p.id === "tab-" + target) {
+            p.classList.remove("hidden");
+          } else {
+            p.classList.add("hidden");
+          }
+        });
+        if (target === "approx" && approxChart) {
+          approxChart.resize();
+        }
+        if (target === "overview" && featureChart) {
+          featureChart.resize();
+        }
+      });
+    });
+
+    // 4. Copy Citation
+    document.getElementById("btn-copy-citation").addEventListener("click", () => {
+      const citation = "김주희 (2026). 2022 개정 교육과정 <대수> 교과서의 지수 확장 서술과 학생 설명 요구 분석. 수학교육 논문집(Communications of Mathematical Education), 40(3), 705–730. https://doi.org/10.7468/jksmee.2026.40.3.705";
+      copyText(citation, "APA 서지정보가 복사되었습니다.");
+    });
+
+    // 5. Render Textbook Table
+    function renderTextbooks(filter) {
+      const tbody = document.getElementById("textbook-tbody");
+      const filtered = textbooks.filter(t => {
+        if (filter === "unit") return t.defType === "unit";
+        if (filter === "error") return t.errMethod === "error";
+        if (filter === "tech") return t.tech || t.errMethod === "compare";
+        return true;
+      });
+      tbody.innerHTML = filtered.map(t => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3 px-3 align-top">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-indigo-700 text-white text-[11px] font-bold mr-1.5">${t.code}</span>
+            <span class="font-bold text-slate-900">${t.publisher}</span>
+            <div class="text-[11px] text-slate-500 mt-0.5 pl-7">${t.authors}</div>
+          </td>
+          <td class="py-3 px-3 align-top text-slate-700">
+            <div>지수 확장: <strong>${t.extPages}</strong></div>
+            <div class="text-[11px] text-slate-500">지수함수 도입: ${t.fnPages}</div>
+          </td>
+          <td class="py-3 px-3 align-top">
+            <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${t.defType === "unit" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700"}">${t.defLabel}</span>
+          </td>
+          <td class="py-3 px-3 align-top">
+            <span class="font-mono text-[11px] text-slate-800">${t.realEx}</span>
+          </td>
+          <td class="py-3 px-3 align-top">
+            <div class="font-semibold text-slate-900">${t.scene}</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${t.req}</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tb-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tb-filter-btn").forEach(b => {
+          b.classList.remove("bg-indigo-700", "text-white");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+        btn.classList.add("bg-indigo-700", "text-white");
+        renderTextbooks(btn.getAttribute("data-filter"));
+      });
+    });
+    renderTextbooks("all");
+
+    // 6. Interactive Error Analysis Lab
+    let activeErrorId = "C";
+    let showFault = false;
+    let showReason = false;
+    let showPrompt = false;
+
+    function renderErrorLab() {
+      const tabContainer = document.getElementById("error-case-tabs");
+      tabContainer.innerHTML = errorCases.map(c => `
+        <button data-err="${c.id}" class="err-select-btn rounded-xl px-3.5 py-2 text-xs font-semibold border transition-all ${c.id === activeErrorId ? "bg-rose-700 text-white border-rose-700 shadow-sm" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">
+          ${c.id} · ${c.title.split("·")[0].trim()}
+        </button>
+      `).join("");
+
+      const item = errorCases.find(c => c.id === activeErrorId);
+      const view = document.getElementById("error-case-view");
+      view.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.title}</h3>
+          <span class="text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-full px-2.5 py-0.5">교과서 실제 사례</span>
+        </div>
+        <div class="rounded-xl bg-white border border-slate-200 p-4 sm:p-5 text-center">
+          <div class="text-base sm:text-xl font-semibold text-slate-900 tracking-wide math-upright">${item.expr}</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="toggle-fault" class="rounded-lg px-3.5 py-2 text-xs font-semibold border ${showFault ? "bg-rose-700 text-white border-rose-700" : "bg-white text-rose-800 border-rose-200 hover:bg-rose-50"}">
+            ${showFault ? "오류 지점 숨기기" : "1단계: 오류 지점 보기"}
+          </button>
+          <button id="toggle-reason" class="rounded-lg px-3.5 py-2 text-xs font-semibold border ${showReason ? "bg-indigo-700 text-white border-indigo-700" : "bg-white text-indigo-800 border-indigo-200 hover:bg-indigo-50"}">
+            ${showReason ? "수학적 원인 숨기기" : "2단계: 수학적 원인 보기"}
+          </button>
+          <button id="toggle-prompt" class="rounded-lg px-3.5 py-2 text-xs font-semibold border ${showPrompt ? "bg-emerald-700 text-white border-emerald-700" : "bg-white text-emerald-800 border-emerald-200 hover:bg-emerald-50"}">
+            ${showPrompt ? "수업 발문 숨기기" : "3단계: 수업 발문 팁"}
+          </button>
+        </div>
+        ${showFault ? `<div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-xs sm:text-sm text-rose-950"><strong>오류 지점:</strong> ${item.fault}</div>` : ""}
+        ${showReason ? `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5 text-xs sm:text-sm text-indigo-950 leading-relaxed"><strong>수학적 원인:</strong> ${item.reason}</div>` : ""}
+        ${showPrompt ? `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-950 leading-relaxed"><strong>추천 발문:</strong> ${item.prompt}</div>` : ""}
+      `;
+
+      document.querySelectorAll(".err-select-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeErrorId = btn.getAttribute("data-err");
+          showFault = false;
+          showReason = false;
+          showPrompt = false;
+          renderErrorLab();
+        });
+      });
+      document.getElementById("toggle-fault").addEventListener("click", () => { showFault = !showFault; renderErrorLab(); });
+      document.getElementById("toggle-reason").addEventListener("click", () => { showReason = !showReason; renderErrorLab(); });
+      document.getElementById("toggle-prompt").addEventListener("click", () => { showPrompt = !showPrompt; renderErrorLab(); });
+    }
+    renderErrorLab();
+
+    // 7. Chart 1: Grounded Textbook Feature Distribution
+    const featureCtx = document.getElementById("textbookFeatureChart").getContext("2d");
+    const featureChart = new Chart(featureCtx, {
+      type: "bar",
+      data: {
+        labels: [
+          "유리수 지수 중심 정의",
+          "단위분수 단계적 정의",
+          "반례·오류 분석 활용",
+          "범위별 밑 조건 비교",
+          "예시: 2^√2 사용",
+          "예시: 3^√2 사용",
+          "스프레드시트 공학도구",
+          "실수 전제 설명 요구"
+        ],
+        datasets: [{
+          label: "해당 교과서 수 (종)",
+          data: [5, 1, 5, 1, 3, 3, 1, 0],
+          backgroundColor: [
+            "#4338ca", "#059669", "#e11d48", "#d97706",
+            "#475569", "#64748b", "#0ea5e9", "#cbd5e1"
+          ],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.parsed.x}종 / 전체 6종`
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 6,
+            ticks: { stepSize: 1 },
+            grid: { color: "#f1f5f9" }
+          },
+          y: {
+            ticks: { font: { size: 11 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    // 8. Chart 2: Interactive Real Exponent Rational Approximation
+    const approxSteps = [1, 1.4, 1.41, 1.414, 1.4142, 1.41421];
+    let currentBase = 2;
+    let currentStepCount = 6;
+    let approxChart = null;
+
+    function updateApproxView() {
+      const exactVal = Math.pow(currentBase, Math.SQRT2);
+      const visibleSteps = approxSteps.slice(0, currentStepCount);
+      const vals = visibleSteps.map(r => Math.pow(currentBase, r));
+      const lastVal = vals[vals.length - 1];
+      const err = Math.abs(exactVal - lastVal);
+
+      document.getElementById("approx-step-label").textContent = `${currentStepCount}단계 (r = ${visibleSteps[visibleSteps.length - 1]})`;
+      document.getElementById("approx-current-val").textContent = lastVal.toFixed(5);
+      document.getElementById("approx-error-val").textContent = `참값(${exactVal.toFixed(5)})과 차이: ${err.toFixed(5)}`;
+      document.getElementById("table-base-header").innerHTML = `<span class="math">${currentBase}<sup>r<sub>n</sub></sup></span>`;
+
+      const tbody = document.getElementById("approx-tbody");
+      tbody.innerHTML = visibleSteps.map((r, i) => {
+        const v = vals[i];
+        const diff = i === 0 ? "—" : "+" + (v - vals[i - 1]).toFixed(5);
+        return `
+          <tr class="${i === visibleSteps.length - 1 ? "bg-indigo-50/70 font-semibold text-indigo-950" : ""}">
+            <td class="py-2 px-3">${r}</td>
+            <td class="py-2 px-3 text-right">${v.toFixed(5)}</td>
+            <td class="py-2 px-3 text-right text-emerald-700">${diff}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const dataPoints = vals;
+      const refLine = visibleSteps.map(() => exactVal);
+      if (approxChart) approxChart.destroy();
+      const ctx = document.getElementById("rationalApproxChart").getContext("2d");
+      approxChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: visibleSteps.map(String),
+          datasets: [
+            {
+              label: `${currentBase}^(r_n) 근삿값`,
+              data: dataPoints,
+              borderColor: "#4338ca",
+              backgroundColor: "rgba(67, 56, 202, 0.12)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 5,
+              pointBackgroundColor: "#4338ca"
+            },
+            {
+              label: `${currentBase}^√2 목표값`,
+              data: refLine,
+              borderColor: "#059669",
+              borderDash: [5, 5],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { font: { size: 11 } } }
+          },
+          scales: {
+            y: {
+              grid: { color: "#f1f5f9" },
+              ticks: { callback: v => Number(v).toFixed(3) }
+            },
+            x: {
+              title: { display: true, text: "유리수 지수 근사열 (r_n → √2)", font: { size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    document.getElementById("base-2-btn").addEventListener("click", () => {
+      currentBase = 2;
+      document.getElementById("base-2-btn").className = "rounded-lg bg-white shadow-sm px-3 py-1.5 text-xs font-bold text-indigo-800";
+      document.getElementById("base-3-btn").className = "rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900";
+      updateApproxView();
+    });
+    document.getElementById("base-3-btn").addEventListener("click", () => {
+      currentBase = 3;
+      document.getElementById("base-3-btn").className = "rounded-lg bg-white shadow-sm px-3 py-1.5 text-xs font-bold text-indigo-800";
+      document.getElementById("base-2-btn").className = "rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900";
+      updateApproxView();
+    });
+    document.getElementById("approx-slider").addEventListener("input", (e) => {
+      currentStepCount = Number(e.target.value);
+      updateApproxView();
+    });
+    updateApproxView();
+
+    // 9. Checklist with safe localStorage
+    const STORAGE_KEY = "exp_ext_review_2026_checks";
+    let checkedMap = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedMap = JSON.parse(saved);
+    } catch (e) {
+      checkedMap = {};
+    }
+
+    function saveChecks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = checklistData.map(item => {
+        const isDone = Boolean(checkedMap[item.id]);
+        return `
+          <label class="flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer transition-all ${isDone ? "bg-emerald-50/70 border-emerald-200" : "bg-white border-slate-200 hover:bg-slate-50"}">
+            <input type="checkbox" data-check-id="${item.id}" ${isDone ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0">
+            <span class="text-xs sm:text-sm leading-relaxed ${isDone ? "line-through text-slate-500" : "text-slate-800"}">${item.text}</span>
+          </label>
+        `;
+      }).join("");
+
+      const doneCount = checklistData.filter(i => checkedMap[i.id]).length;
+      const pct = Math.round((doneCount / checklistData.length) * 100);
+      document.getElementById("checklist-progress-bar").style.width = pct + "%";
+      document.getElementById("checklist-progress-text").textContent = `${doneCount} / ${checklistData.length} 완료 (${pct}%)`;
+
+      container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          checkedMap[cb.getAttribute("data-check-id")] = cb.checked;
+          saveChecks();
+          renderChecklist();
+        });
+      });
+    }
+    document.getElementById("btn-reset-checklist").addEventListener("click", () => {
+      checkedMap = {};
+      saveChecks();
+      renderChecklist();
+      showToast("체크리스트를 초기화했습니다.");
+    });
+    renderChecklist();
+
+    // 10. Copyable Prompt Cards
+    const promptContainer = document.getElementById("prompt-cards");
+    promptContainer.innerHTML = promptCards.map((p, idx) => `
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-indigo-800">${p.tag}</span>
+          <button data-prompt-idx="${idx}" class="copy-prompt-btn no-print text-[11px] font-semibold text-slate-600 hover:text-indigo-700 inline-flex items-center gap-1">
+            복사
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-700">${p.text}</p>
+      </div>
+    `).join("");
+    document.querySelectorAll(".copy-prompt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-prompt-idx"));
+        copyText(promptCards[idx].text, "수업 발문이 복사되었습니다.");
+      });
+    });
+
+    // Init icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
