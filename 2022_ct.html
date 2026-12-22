@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2022 개정 〈인공지능 수학〉 교과서의 컴퓨팅 사고력(CT) 반영 양상 분석 — 논문 리뷰 &amp; 수업 연찬</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-paper: #f8fafc;
+      --ink-main: #0f172a;
+      --accent: #0f766e;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      scroll-behavior: smooth;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+    }
+    .panel-enter {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">복사되었습니다.</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-teal-200 mb-3">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          수학교육 논문 읽기 · 2026년 12월 21일
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-1 text-emerald-200">
+          Vol. 40, No. 3 · 오픈 액세스
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug">
+        2022 개정 〈인공지능 수학〉 교과서의<br class="hidden sm:inline"> 컴퓨팅 사고력(CT) 반영 양상 분석
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-slate-300 font-normal">
+        An analysis of computational thinking (CT) practices in the 2022 revised artificial intelligence mathematics textbooks
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="user-check" class="w-4 h-4 text-teal-300"></i> 윤정은 (계산여자고등학교 교사)</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="building-2" class="w-4 h-4 text-teal-300"></i> 한국수학교육학회 『수학교육 논문집』</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-teal-300"></i> 2026. 09. 30 발행 · pp. 731–758</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 참고 원문 및 검증 정보 (Clean — no meta subtitle, no print button, no duplicate notice) -->
+    <section aria-label="참고 원문 및 검증 정보" class="card p-5 sm:p-6 border-l-4 border-l-teal-700 bg-white">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-50 text-teal-700">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </span>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 정보</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="space-y-2 rounded-xl bg-slate-50 p-4 border border-slate-100">
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">학회 / 학술지</span>
+            <span class="text-slate-800">한국수학교육학회 / 『수학교육 논문집』 (Communications of Mathematical Education, 시리즈 E, KCI 등재)</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">권·호 / 쪽수</span>
+            <span class="text-slate-800">제40집 제3호 (2026년 9월 30일 발행), pp. 731–758</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">저자 / 소속</span>
+            <span class="text-slate-800">윤정은 (계산여자고등학교 교사)</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">심사 이력</span>
+            <span class="text-slate-800 text-xs leading-relaxed">접수 2026.05.26 · 수정 2026.06.10 · 게재확정 2026.06.30</span>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-24 shrink-0 text-xs font-semibold text-slate-500">분류 / 주제어</span>
+            <span class="text-slate-700 text-xs leading-relaxed">MSC2020: 97U20 · 인공지능 수학, 컴퓨팅 사고력, 2022 개정 수학과 교육과정, 교과서 과제 분석</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-center gap-3 rounded-xl bg-teal-50/60 p-4 border border-teal-100">
+          <p class="text-xs font-semibold text-teal-900">공식 원문 열람 및 무료 PDF 다운로드</p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.jksmee.org/journal/download_pdf.php?doi=10.7468/jksmee.2026.40.3.731" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 shadow-sm">
+              <i data-lucide="file-down" class="w-4 h-4"></i> 원문 PDF 직접 받기
+            </a>
+            <a href="https://koreascience.kr/article/JAKO202629650437925.page;?&lang=en" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-50">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> KoreaScience 상세 페이지
+            </a>
+            <a href="https://doi.org/10.7468/jksmee.2026.40.3.731" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+              DOI: 10.7468/jksmee.2026.40.3.731
+            </a>
+          </div>
+          <div class="pt-1 text-xs text-slate-600 flex items-center justify-between gap-2">
+            <span class="truncate">검색 키워드: <code class="bg-white px-1.5 py-0.5 rounded border border-teal-100 text-teal-900">윤정은 2022 개정 인공지능 수학 컴퓨팅 사고력</code></span>
+            <button id="btn-copy-citation" class="shrink-0 text-teal-700 font-semibold hover:underline">서지 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav aria-label="섹션 탐색" class="sticky top-2 z-30">
+      <div class="card p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar bg-white/95 backdrop-blur">
+        <button data-tab="overview" class="tab-btn active shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="pie-chart" class="w-4 h-4"></i> 개요 &amp; 전체 분포
+        </button>
+        <button data-tab="framework" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="grid-2x2" class="w-4 h-4"></i> CT 분석틀 (22개 요소)
+        </button>
+        <button data-tab="units" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i> 단원별(Ⅰ–Ⅴ) 분석
+        </button>
+        <button data-tab="publishers" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="library" class="w-4 h-4"></i> 교과서 5종 비교
+        </button>
+        <button data-tab="classroom" class="tab-btn shrink-0 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> 수업 적용 &amp; 체크리스트
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: Overview & Distribution -->
+    <div id="tab-overview" class="tab-panel space-y-6 panel-enter">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">분석 대상 과제</p>
+          <p class="mt-1 text-2xl font-bold text-slate-900">288 / 325개</p>
+          <p class="mt-1 text-xs text-slate-600">5종 교과서 CT 반영률 <strong>88.6%</strong></p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">CP + MS 합산 비중</p>
+          <p class="mt-1 text-2xl font-bold text-teal-800">77.5%</p>
+          <p class="mt-1 text-xs text-slate-600">알고리즘 구현·모델링 집중</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">상위 3개 세부 요소</p>
+          <p class="mt-1 text-2xl font-bold text-indigo-700">45.4%</p>
+          <p class="mt-1 text-xs text-slate-600">CP6(17.1%)·MS5(15.2%)·CP2(13.1%)</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-medium text-slate-500">코딩 신뢰도</p>
+          <p class="mt-1 text-2xl font-bold text-amber-700">α = .86</p>
+          <p class="mt-1 text-xs text-slate-600">완전 일치율 92% (265/288)</p>
+        </div>
+      </div>
+
+      <!-- Research context + Questions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <article class="card p-5 sm:p-6 lg:col-span-7 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-teal-600 rounded-full"></span>
+            문제의식과 연구 방법
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-700">
+            2022 개정 교육과정 총론은 디지털 소양과 컴퓨팅 사고력(CT)을 강조하지만, 정보 교과와 달리 수학과 교육과정에는 CT가 독자적인 역량으로 명시되어 있지 않고 ‘정보처리 역량’으로만 제시되어 있습니다.
+            그중에서도 <strong>〈인공지능 수학〉</strong>은 행렬·벡터·손실함수·경사하강법 등을 다루며 CT 역량을 가장 집약적으로 구현할 수 있는 진로 선택 과목입니다.
+            이 연구는 현직 고등학교 교사(계산여고 윤정은)를 비롯한 수학교육 연구자 3인이 2022 개정 〈인공지능 수학〉 5종 교과서의 총 325개 과제를 수집하고,
+            단순 공식 적용·계산 문제(37개)를 제외한 <strong>288개 과제</strong>를 Weintrop 외(2016)의 CT 실천 프레임워크로 분석했습니다.
+          </p>
+          <div class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm space-y-2">
+            <p class="font-semibold text-teal-300">논문의 3가지 연구문제</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-200 leading-relaxed">
+              <li>2022 개정 〈인공지능 수학〉 교과서 과제의 <strong>CT 실천 요소 분포 양상</strong>은 어떠한가?</li>
+              <li>대단원별(Ⅰ~Ⅴ) <strong>CT 반영 양상</strong>은 어떻게 달라지는가?</li>
+              <li>출판사별(A~E 5종) <strong>CT 반영 양상</strong>에는 어떤 차이가 있는가?</li>
+            </ol>
+          </div>
+          <div class="rounded-xl bg-teal-50/70 border border-teal-100 p-3.5 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-teal-900">분할 코딩(Fractional Coding) 해석 시 유의점:</strong>
+            하나의 과제에 여러 CT 요소가 녹아 있을 때 총합이 1이 되도록 균등 배분했습니다(예: 3개 요소면 각 1/3).
+            따라서 전체 코딩값 총합은 288과 일치하며, ST(6.2%)나 CP7(0.9%)의 낮은 비율은 절대 출현 빈도나 교육적 중요도가 낮다는 뜻이 아니라 <em>타 요소와 함께 등장하는 비중을 분할 계산한 상대적 결과</em>로 읽어야 합니다.
+          </div>
+        </article>
+
+        <!-- Category Doughnut Chart -->
+        <aside class="card p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">4개 CT 실천 범주 비중</h3>
+            <p class="text-xs text-slate-500 mb-3">전체 코딩값 합계 288.0 기준 (〈표 Ⅲ-1〉)</p>
+            <div class="relative h-64">
+              <canvas id="categoryDoughnut"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-indigo-50 px-3 py-2 flex justify-between"><span class="font-semibold text-indigo-900">CP 컴퓨팅 문제해결</span><span class="font-mono font-bold text-indigo-800">39.3%</span></div>
+            <div class="rounded-lg bg-teal-50 px-3 py-2 flex justify-between"><span class="font-semibold text-teal-900">MS 모델링·시뮬레이션</span><span class="font-mono font-bold text-teal-800">38.2%</span></div>
+            <div class="rounded-lg bg-sky-50 px-3 py-2 flex justify-between"><span class="font-semibold text-sky-900">DP 데이터 실천</span><span class="font-mono font-bold text-sky-800">16.3%</span></div>
+            <div class="rounded-lg bg-amber-50 px-3 py-2 flex justify-between"><span class="font-semibold text-amber-900">ST 시스템 사고</span><span class="font-mono font-bold text-amber-800">6.2%</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 22 Sub-elements full bar chart -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">22개 CT 세부 영역 전체 코딩값 분포</h3>
+            <p class="text-xs text-slate-500">CP6(49.2), MS5(43.7), CP2(37.8)에 집중된 반면 DP1(2.1), CP7(2.5), ST3(1.2)는 매우 낮은 비중을 보입니다.</p>
+          </div>
+          <span class="text-[11px] font-medium text-slate-500">단위: 분할 코딩 합산값 (〈표 Ⅲ-1〉)</span>
+        </div>
+        <div class="relative h-[420px]">
+          <canvas id="subElementsBar"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CT Framework (22 Elements) -->
+    <div id="tab-framework" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Weintrop 외(2016) 기반 CT 분석틀 22개 요소</h2>
+            <p class="text-xs text-slate-500 mt-0.5">논문 〈표 Ⅱ-4〉 및 〈표 Ⅲ-1〉 재구성 · 범주를 눌러 필터링할 수 있습니다.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="fw-filters">
+            <button data-cat="ALL" class="fw-filter-btn rounded-full bg-teal-700 text-white px-3 py-1 text-xs font-semibold">전체 22개</button>
+            <button data-cat="DP" class="fw-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">DP 데이터 실천 (5)</button>
+            <button data-cat="MS" class="fw-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">MS 모델링·시뮬레이션 (5)</button>
+            <button data-cat="CP" class="fw-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">CP 컴퓨팅 문제해결 (7)</button>
+            <button data-cat="ST" class="fw-filter-btn rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 text-xs font-semibold">ST 시스템 사고 (5)</button>
+          </div>
+        </div>
+
+        <div id="fw-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Coding examples from PDF -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-5 border-l-4 border-l-indigo-600 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-800">실제 분할 코딩 사례 ① (E교과서, p. 68)</span>
+            <span class="text-[11px] font-mono bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded">CP1 0.5 + CP6 0.5</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-900">텍스트 데이터의 유클리드 유사도 계산</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            언어적 텍스트(A, B, C)를 3차원 공간의 수치 좌표 벡터로 치환하는 추상화 과정(<strong>CP6</strong>)과, 유클리드 거리 공식을 적용해 알고리즘이 처리할 수 있는 형태로 정리하는 과정(<strong>CP1</strong>)에 각각 0.5를 부여했습니다.
+          </p>
+        </div>
+        <div class="card p-5 border-l-4 border-l-sky-600 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-800">실제 분할 코딩 사례 ② (D교과서, p. 92)</span>
+            <span class="text-[11px] font-mono bg-sky-50 text-sky-800 px-2 py-0.5 rounded">DP3 0.5 + CP6 0.5</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-900">아날로그 이미지를 디지털 데이터로 변환</p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            시각적 이미지 정보를 ‘숫자 행렬’이라는 수학적 추상 객체로 변환·처리하고(<strong>DP3</strong>), 각 픽셀의 색상 정보를 명시된 규칙에 따라 수학적 표현으로 추상화(<strong>CP6</strong>)하는 활동입니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Unit-by-Unit Analysis -->
+    <div id="tab-units" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="card p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">대단원별(Ⅰ–Ⅴ) CT 실천 범주 비율 비교</h2>
+          <p class="text-xs text-slate-500 mt-0.5">논문 〈표 Ⅲ-2〉 기반 (각 단원 합계 100%, 반올림으로 소수 오차 가능)</p>
+        </div>
+        <div class="relative h-72">
+          <canvas id="unitStackedChart"></canvas>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-600 mb-2.5">단원을 선택해 성취기준과 핵심 CT 특징을 확인하세요</p>
+          <div class="flex flex-wrap gap-2 mb-4" id="unit-selector">
+            <!-- Populated by JS -->
+          </div>
+          <div id="unit-detail-box" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: 5 Publishers Comparison -->
+    <div id="tab-publishers" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="card p-5 sm:p-6 lg:col-span-6">
+          <h2 class="text-base font-bold text-slate-900 mb-1">출판사별 CT 반영률 및 Ⅳ단원 비중</h2>
+          <p class="text-xs text-slate-500 mb-3">논문 Ⅲ장 3절 수치 기반 (익명 표기 A–E)</p>
+          <div class="relative h-72">
+            <canvas id="publisherCompareChart"></canvas>
+          </div>
+        </div>
+        <div class="card p-5 sm:p-6 lg:col-span-6 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">5종 교과서(A–E) 핵심 특징 요약</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b-2 border-slate-200 bg-slate-50 text-slate-600">
+                  <th class="py-2 px-2.5 font-bold">교과서</th>
+                  <th class="py-2 px-2.5 font-bold text-right">쪽수</th>
+                  <th class="py-2 px-2.5 font-bold text-right">과제(CT)</th>
+                  <th class="py-2 px-2.5 font-bold">주요 특징</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-2.5 font-bold text-slate-900">A</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">197</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">58/67 (86.6%)</td>
+                  <td class="py-2.5 px-2.5">CP 41.9%(24.3)·MS 40.5%(23.5) 균형, Ⅲ·Ⅳ단원 과제수 1개 차</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-2.5 font-bold text-slate-900">B</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">200</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">63/70 (90.0%)</td>
+                  <td class="py-2.5 px-2.5">CT 반영 과제 최다(63개), <strong>CP 45.7%(28.8)</strong> 최고 비중</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-2.5 font-bold text-teal-800">C</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">184</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">55/61 (90.2%)</td>
+                  <td class="py-2.5 px-2.5">유일하게 <strong>MS(50.5%, 27.8) &gt; CP</strong>, Ⅳ단원 비중 40.0%(22개)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-2.5 font-bold text-sky-800">D</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">220</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">57/65 (87.7%)</td>
+                  <td class="py-2.5 px-2.5"><strong>DP 17.9%(10.2)</strong> 상대적 최고, Ⅲ단원(이미지 합성) 비중 33.3%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-2.5 font-bold text-amber-800">E</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">216</td>
+                  <td class="py-2.5 px-2.5 text-right font-mono">55/62 (88.7%)</td>
+                  <td class="py-2.5 px-2.5"><strong>ST 12.5%(6.9)</strong>·Ⅴ단원 7.3%(4개) 최고, Ⅳ단원 ‘미분’ 별도 편성</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 pt-1">
+            단원 구성 차이: A·B는 성취기준 수와 중단원 수가 일치하고(3·3·3·4·2), C·D는 중단원을 통합(C의 Ⅱ단원 2개, D의 전체 2·2·2·2·1)했으며, E는 Ⅳ단원에 ‘미분’을 별도 중단원으로 추가해 5개 중단원으로 구성했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-5 border-l-4 border-l-teal-600">
+          <h3 class="text-sm font-bold text-teal-900 mb-1.5">주목할 교과서 ① C교과서 — 모델링·최적화 특화</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            5종 중 유일하게 CP보다 MS(모델링 및 시뮬레이션) 비중이 절반 이상(50.5%)을 차지하며, 최적화(Ⅳ단원)에 전체 과제의 40.0%(22개)를 집중 배치했습니다. 현상을 수학적 모델로 표현하고 예측하는 수업을 설계할 때 참고하기 좋습니다.
+          </p>
+        </div>
+        <div class="card p-5 border-l-4 border-l-amber-500">
+          <h3 class="text-sm font-bold text-amber-900 mb-1.5">주목할 교과서 ② E교과서 — 시스템 사고·윤리 강화</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            ST(시스템 사고) 비중이 12.5%로 타 교과서 대비 월등히 높으며, Ⅴ단원에서 AI 윤리 기준 체크리스트 탐색, 가짜 뉴스 및 편향된 입학 성적 예측 등 비합리적 의사 결정 사례 토론 과제를 구체적으로 다룹니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Classroom Implications & Checklist -->
+    <div id="tab-classroom" class="tab-panel hidden space-y-5 panel-enter">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-5 space-y-1.5">
+          <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-800 px-2.5 py-0.5 text-[11px] font-bold">제언 1 · 시스템 사고 확장</span>
+          <h3 class="text-sm font-bold text-slate-900">윤리·편향성을 ‘읽기 자료’가 아닌 ‘수학 탐구’로</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            ST(6.2%)를 단원 말미 읽기 자료에 두지 말고, 학습 데이터 표본 누락이 평균제곱오차(MSE) 등 예측 지표에 미치는 영향을 수리적으로 분석하거나 사회적 파급력을 수학적 근거로 토론하게 설계해 보세요.
+          </p>
+        </div>
+        <div class="card p-5 space-y-1.5">
+          <span class="inline-flex items-center rounded-full bg-teal-50 text-teal-800 px-2.5 py-0.5 text-[11px] font-bold">제언 2 · 지필과 공학의 균형</span>
+          <h3 class="text-sm font-bold text-slate-900">코딩 과부하를 줄이고 수학적 본질에 집중</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            다차원 데이터 처리나 시뮬레이션이 꼭 필요한 인지적 단계에 한해 Python·Desmos·AlgeoMath를 전략적으로 결합해, 학생이 단순 도구 조작에 매몰되지 않도록 배치하는 것이 중요합니다.
+          </p>
+        </div>
+        <div class="card p-5 space-y-1.5">
+          <span class="inline-flex items-center rounded-full bg-indigo-50 text-indigo-800 px-2.5 py-0.5 text-[11px] font-bold">제언 3 · 생성형 AI와 디버깅</span>
+          <h3 class="text-sm font-bold text-slate-900">낮은 디버깅(CP7, 0.9%)을 보완하는 AI 활용법</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            생성형 AI에게 코드를 대신 짜게 두기보다, AI가 생성한 알고리즘의 논리적 오류를 찾아 교정하는 <strong>비판적 디버깅</strong>이나 문제를 분해·구조화하는 <strong>프롬프트 설계</strong> 활동으로 연결해야 합니다.
+          </p>
+        </div>
+        <div class="card p-5 space-y-1.5">
+          <span class="inline-flex items-center rounded-full bg-sky-50 text-sky-800 px-2.5 py-0.5 text-[11px] font-bold">제언 4 · 교사 연수·지원</span>
+          <h3 class="text-sm font-bold text-slate-900">교과서 과제의 학생 수준별 재구성</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            CT 반영률(88.6%)은 이미 높지만 실제 구현 주체는 교사입니다. 데이터 수집(DP1, 0.7%)부터 평가·성찰까지 학생이 주도적으로 참여할 수 있도록 학교 여건에 맞는 융합 프로젝트로 확장해 보세요.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <section class="card p-5 sm:p-6 lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">〈인공지능 수학〉·융합 수업 설계 셀프 체크리스트</h2>
+              <p class="text-xs text-slate-500 mt-0.5">체크 상태는 현재 브라우저에 자동 저장됩니다.</p>
+            </div>
+            <button id="btn-reset-checklist" class="text-xs font-medium text-slate-500 hover:text-rose-600">초기화</button>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="checklist-progress-text" class="text-xs font-semibold text-teal-800">0 / 6 완료</p>
+          <div id="checklist-items" class="space-y-2.5"></div>
+        </section>
+
+        <aside class="card p-5 sm:p-6 lg:col-span-5 space-y-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="message-square-quote" class="w-4 h-4 text-teal-700"></i>
+            바로 활용하는 수업 탐구 발문
+          </h3>
+          <div id="prompt-cards" class="space-y-2.5"></div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-3">
+    <span>출처: 윤정은 (2026), 『수학교육 논문집』, 40(3), 731–758 · 한국수학교육학회 (Open Access)</span>
+    <span>고등학교 수학 교사 자기계발 및 교과 연찬용 인터랙티브 리뷰</span>
+  </footer>
+
+  <script>
+    // 1. Grounded Data from PDF (<표 Ⅱ-2>, <표 Ⅱ-4>, <표 Ⅲ-1>, <표 Ⅲ-2>)
+    const subElements = [
+      { code: "DP1", cat: "DP", name: "데이터 수집", en: "Gathering Data", val: 2.1, pct: 0.7, note: "학습자가 직접 필요한 데이터를 탐색·수집하는 활동 (매우 낮음)" },
+      { code: "DP2", cat: "DP", name: "데이터 생성", en: "Creating Data", val: 3.4, pct: 1.2, note: "시뮬레이션 등을 통해 측정 어려운 현상의 데이터 생성" },
+      { code: "DP3", cat: "DP", name: "데이터 처리", en: "Manipulating Data", val: 6.8, pct: 2.4, note: "분류·필터링·정규화 및 이미지 픽셀 행렬 변환" },
+      { code: "DP4", cat: "DP", name: "데이터 분석", en: "Analyzing Data", val: 20.2, pct: 7.0, note: "유사도·군집 관계 파악 (DP 범주 내 43.1% 최고)" },
+      { code: "DP5", cat: "DP", name: "데이터 시각화", en: "Visualizing Data", val: 14.4, pct: 5.0, note: "데이터 경향성을 그래프·차트로 매핑 (DP 내 30.7%)" },
+
+      { code: "MS1", cat: "MS", name: "모델 이해", en: "Understanding Models", val: 12.3, pct: 4.3, note: "컴퓨팅된 수학 모델을 통해 개념·현상 이해" },
+      { code: "MS2", cat: "MS", name: "모델 활용", en: "Using Models", val: 26.5, pct: 9.2, note: "손실함수·매개변수 조절 및 MSE 시뮬레이션 (MS 내 24.1%)" },
+      { code: "MS3", cat: "MS", name: "모델 평가", en: "Assessing Models", val: 14.2, pct: 4.9, note: "예측 모델의 타당성과 정확도 검토" },
+      { code: "MS4", cat: "MS", name: "모델 설계", en: "Designing Models", val: 13.3, pct: 4.6, note: "구성요소·상호작용 방식 정의 및 가정 기술" },
+      { code: "MS5", cat: "MS", name: "모델 구성", en: "Constructing Models", val: 43.7, pct: 15.2, note: "기계학습 수학적 함수·추세선 모델 구축 (전체 2위)" },
+
+      { code: "CP1", cat: "CP", name: "문제 준비", en: "Preparing Problems", val: 5.3, pct: 1.8, note: "컴퓨팅 솔루션을 적용할 수 있도록 수식·조건 정리" },
+      { code: "CP2", cat: "CP", name: "프로그래밍", en: "Programming", val: 37.8, pct: 13.1, note: "공학 도구로 경사하강법 등 알고리즘 실행 (전체 3위)" },
+      { code: "CP3", cat: "CP", name: "도구 선택", en: "Choosing Tools", val: 8.9, pct: 3.1, note: "문제 성격에 맞는 효과적 컴퓨팅 도구 선정" },
+      { code: "CP4", cat: "CP", name: "솔루션 평가", en: "Assessing Solutions", val: 6.3, pct: 2.2, note: "서로 다른 학습률·접근법의 효과 비교 및 평가" },
+      { code: "CP5", cat: "CP", name: "모듈화", en: "Modularizing", val: 3.1, pct: 1.1, note: "문제를 독립적·재사용 가능한 작은 단위로 분해" },
+      { code: "CP6", cat: "CP", name: "추상화 생성", en: "Creating Abstractions", val: 49.2, pct: 17.1, note: "텍스트→벡터, 이미지→행렬 등 수학적 표현화 (전체 1위)" },
+      { code: "CP7", cat: "CP", name: "디버깅", en: "Debugging", val: 2.5, pct: 0.9, note: "코드·알고리즘 오류 탐색 및 수정 (생성형 AI 보완 제안)" },
+
+      { code: "ST1", cat: "ST", name: "시스템 탐구", en: "Investigating Systems", val: 1.6, pct: 0.6, note: "복잡한 AI 시스템을 전체 거동 관점에서 탐구" },
+      { code: "ST2", cat: "ST", name: "구성요소 관계 파악", en: "Understanding Relations", val: 5.0, pct: 1.7, note: "다층 구조·신경망 요소 간 상호작용 이해" },
+      { code: "ST3", cat: "ST", name: "위계적 사고", en: "Thinking Hierarchically", val: 1.2, pct: 0.4, note: "미시적·거시적 층위를 오가는 사고 (전체 최소)" },
+      { code: "ST4", cat: "ST", name: "사회적 영향 파악", en: "Understanding Impact", val: 5.5, pct: 1.9, note: "AI 결과물의 사회적·윤리적 파급력 검토 (ST 내 30.6%)" },
+      { code: "ST5", cat: "ST", name: "한계 및 편향성 인식", en: "Limits & Biases", val: 4.7, pct: 1.6, note: "학습 데이터 한계 및 알고리즘 편향성 성찰" }
+    ];
+
+    const unitDetails = [
+      {
+        id: "I",
+        label: "Ⅰ. 인공지능과 빅데이터",
+        tasks: 26,
+        shares: { DP: 30.8, MS: 15.4, CP: 36.1, ST: 17.7 },
+        standards: [
+          "[12인수01-01] 인공지능의 개념을 이해하고 학습 방식을 수학적으로 해석할 수 있다.",
+          "[12인수01-02] 인공지능에서 수학을 활용한 역사적 사례를 탐구하고 설명할 수 있다.",
+          "[12인수01-03] 빅데이터의 개념과 특성을 알고 인공지능에서 빅데이터를 활용한 사례를 찾을 수 있다."
+        ],
+        top: "추상화 생성(CP6, 5.6 / 21.5%), 데이터 시각화(DP5, 3.2 / 12.3%), 사회적 영향 파악(ST4, 2.4 / 9.2%)",
+        insight: "도입 단원임에도 4개 범주가 고루 반영되었고, 특히 ST4·ST5 등 AI 윤리와 거시적 시스템 사고가 선제적으로 배치된 것이 특징입니다."
+      },
+      {
+        id: "II",
+        label: "Ⅱ. 텍스트 데이터 처리",
+        tasks: 64,
+        shares: { DP: 23.0, MS: 35.5, CP: 36.9, ST: 4.7 },
+        standards: [
+          "[12인수02-01] 집합과 벡터를 이용하여 텍스트 데이터를 목적에 맞게 표현할 수 있다.",
+          "[12인수02-02] 빈도수 벡터를 이용하여 텍스트 데이터를 요약하고 유용한 정보를 추출할 수 있다.",
+          "[12인수02-03] 인공지능이 텍스트를 특성에 따라 분석하는 수학적 방법을 설명할 수 있다."
+        ],
+        top: "추상화 생성(CP6, 9.9 / 15.5%), 모델 구성(MS5, 9.1 / 14.2%), 프로그래밍(CP2, 7.7 / 12.0%)",
+        insight: "비정형 텍스트 데이터를 벡터라는 수학적 공간 구조로 사상하고(CP6) 유사도 분석 모델로 구성(MS5)하는 흐름이 두드러집니다."
+      },
+      {
+        id: "III",
+        label: "Ⅲ. 이미지 데이터 처리",
+        tasks: 89,
+        shares: { DP: 16.9, MS: 39.3, CP: 39.3, ST: 4.5 },
+        standards: [
+          "[12인수03-01] 행렬을 이용하여 이미지 데이터를 목적에 맞게 표현할 수 있다.",
+          "[12인수03-02] 행렬의 연산을 이용하여 이미지 데이터를 다양하게 변환할 수 있다.",
+          "[12인수03-03] 인공지능이 이미지를 자동으로 분류하는 수학적 방법을 설명할 수 있다."
+        ],
+        top: "프로그래밍(CP2, 16.6 / 18.7%), 추상화 생성(CP6, 16.0 / 18.0%), 모델 구성(MS5, 14.5 / 16.3%)",
+        insight: "Ⅱ단원과 달리 CP2·CP6·MS5가 거의 비슷한 비중으로 병렬 강조되며, 고차원 화소를 다루기 위한 알고리즘 실행과 모델 평가(MS3, 8.8)가 크게 부각됩니다."
+      },
+      {
+        id: "IV",
+        label: "Ⅳ. 예측과 최적화",
+        tasks: 99,
+        shares: { DP: 7.3, MS: 46.8, CP: 41.5, ST: 4.4 },
+        standards: [
+          "[12인수04-01] 데이터를 분석하여 사건이 일어날 확률을 구하고 이를 예측에 이용할 수 있다.",
+          "[12인수04-02] 공학 도구를 사용하여 데이터의 경향성을 추세선으로 나타내고 이를 예측에 이용할 수 있다.",
+          "[12인수04-03] 손실함수를 이해하고 최적화된 추세선을 찾을 수 있다.",
+          "[12인수04-04] 경사하강법을 이해하고 최적화된 예측을 위한 인공지능의 학습 방법을 설명할 수 있다."
+        ],
+        top: "모델 구성(MS5, 18.1 / 18.3%), 추상화 생성(CP6, 15.1 / 15.3%), 프로그래밍(CP2, 12.3 / 12.4%), 모델 활용(MS2, 12.1)",
+        insight: "과제 수가 가장 많은 단원(99개, 전체의 34.4%)으로, DP 비중은 7.3%까지 축소되고 MS+CP가 88.3%에 달하는 핵심 모델링·최적화 단원입니다."
+      },
+      {
+        id: "V",
+        label: "Ⅴ. 인공지능과 수학 탐구",
+        tasks: 10,
+        shares: { DP: 20.0, MS: 20.0, CP: 40.0, ST: 20.0 },
+        standards: [
+          "[12인수05-01] 수학적 원리를 이용하여 인공지능이 실생활 문제를 합리적으로 해결하는 사례를 찾을 수 있다.",
+          "[12인수05-02] 인공지능과 관련된 수학 주제를 선정하여 탐구할 수 있다."
+        ],
+        top: "추상화 생성(CP6, 2.6 / 26.0%), 모델 구성(MS5, 2.0 / 20.0%), 한계 및 편향성 인식(ST5, 1.4 / 14.0%)",
+        insight: "CT 반영 과제 수는 10개(3.5%)로 가장 적지만, 4개 범주가 각각 20%~40%로 균형 있게 배치되어 학생 주도 프로젝트와 비판적 성찰을 이끕니다."
+      }
+    ];
+
+    const checklistData = [
+      { id: "c1", text: "비정형 데이터(텍스트·이미지)를 벡터·행렬로 치환하는 ‘추상화 생성(CP6)’의 이유를 학생이 직접 설명하게 했다." },
+      { id: "c2", text: "정형화된 예제만 주지 않고, 학생이 소규모라도 직접 데이터를 수집(DP1)·정제해 보는 단계를 넣었다." },
+      { id: "c3", text: "공학 도구(Python·Desmos·AlgeoMath)가 단순 조작에 그치지 않도록 수학적 개념 탐구와 균형 있게 배치했다." },
+      { id: "c4", text: "생성형 AI에게 코드를 그대로 맡기기보다, AI가 제시한 코드·풀이의 논리 오류를 찾고 수정(디버깅, CP7)하게 했다." },
+      { id: "c5", text: "데이터 편향성·표본 누락이 평균제곱오차(MSE)나 예측 결과에 미치는 영향을 수리적으로 연결해 토론하게 했다." },
+      { id: "c6", text: "단원 말미 프로젝트(Ⅴ단원)에서 수학적 타당성과 AI의 사회적 영향(ST4·ST5)을 함께 평가 기준에 포함했다." }
+    ];
+
+    const promptCards = [
+      {
+        tag: "추상화(CP6) 발문",
+        text: "“문장의 감성이나 흑백 사진의 밝기를 컴퓨터가 계산하려면 어떤 수학적 대상으로 바꾸어야 할까요? 이때 사라지는 정보는 무엇인가요?”"
+      },
+      {
+        tag: "디버깅(CP7) + 생성형 AI 발문",
+        text: "“생성형 AI가 작성한 경사하강법 코드에서 학습률이 지나치게 클 때 어떤 일이 벌어지는지 수학적으로 예측하고, 코드를 직접 수정해 보세요.”"
+      },
+      {
+        tag: "시스템 사고(ST5) 발문",
+        text: "“특정 집단의 표본이 학습 데이터에서 빠져 있을 때, 평균제곱오차(MSE)는 작게 나오더라도 실제 사회에서는 어떤 문제가 생길 수 있을까요?”"
+      },
+      {
+        tag: "모델 평가(MS3) 발문",
+        text: "“두 학생이 서로 다른 추세선 모델을 만들었습니다. 오차를 측정하는 기준에 따라 ‘더 좋은 모델’의 판단이 달라질 수 있을까요?”"
+      }
+    ];
+
+    // 2. Utilities
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("복사를 지원하지 않는 환경입니다.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("btn-copy-citation").addEventListener("click", () => {
+      copyText(
+        "윤정은 (2026). 2022 개정 <인공지능 수학> 교과서의 컴퓨팅 사고력(Computational Thinking) 반영 양상 분석. 수학교육 논문집(Communications of Mathematical Education), 40(3), 731–758. https://doi.org/10.7468/jksmee.2026.40.3.731",
+        "APA 서지정보가 복사되었습니다."
+      );
+    });
+
+    // 3. Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const charts = {};
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tabPanels.forEach(p => {
+          p.classList.toggle("hidden", p.id !== "tab-" + target);
+        });
+        setTimeout(() => {
+          Object.values(charts).forEach(ch => { if (ch) ch.resize(); });
+        }, 30);
+      });
+    });
+
+    // 4. Charts
+    charts.category = new Chart(document.getElementById("categoryDoughnut").getContext("2d"), {
+      type: "doughnut",
+      data: {
+        labels: ["CP 컴퓨팅 문제해결 (113.1)", "MS 모델링·시뮬레이션 (110.0)", "DP 데이터 실천 (46.9)", "ST 시스템 사고 (18.0)"],
+        datasets: [{
+          data: [113.1, 110.0, 46.9, 18.0],
+          backgroundColor: ["#4338ca", "#0f766e", "#0284c7", "#d97706"],
+          borderWidth: 2,
+          borderColor: "#ffffff"
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "60%",
+        plugins: {
+          legend: { position: "bottom", labels: { font: { size: 11 }, padding: 12 } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const val = ctx.parsed;
+                const pct = ((val / 288) * 100).toFixed(1);
+                return ` ${val} (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const catColors = { DP: "#0284c7", MS: "#0f766e", CP: "#4338ca", ST: "#d97706" };
+    const sortedSub = [...subElements].sort((a, b) => b.val - a.val);
+    charts.subBar = new Chart(document.getElementById("subElementsBar").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: sortedSub.map(s => `${s.code} ${s.name}`),
+        datasets: [{
+          label: "코딩값",
+          data: sortedSub.map(s => s.val),
+          backgroundColor: sortedSub.map(s => catColors[s.cat]),
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const item = sortedSub[ctx.dataIndex];
+                return ` ${item.val} (${item.pct}%) — ${item.en}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { beginAtZero: true, grid: { color: "#f1f5f9" } },
+          y: { ticks: { font: { size: 11 } }, grid: { display: false } }
+        }
+      }
+    });
+
+    charts.unitStacked = new Chart(document.getElementById("unitStackedChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["Ⅰ단원 (26)", "Ⅱ단원 (64)", "Ⅲ단원 (89)", "Ⅳ단원 (99)", "Ⅴ단원 (10)"],
+        datasets: [
+          { label: "DP 데이터 실천", data: [30.8, 23.0, 16.9, 7.3, 20.0], backgroundColor: "#0284c7" },
+          { label: "MS 모델링·시뮬레이션", data: [15.4, 35.5, 39.3, 46.8, 20.0], backgroundColor: "#0f766e" },
+          { label: "CP 컴퓨팅 문제해결", data: [36.1, 36.9, 39.3, 41.5, 40.0], backgroundColor: "#4338ca" },
+          { label: "ST 시스템 사고", data: [17.7, 4.7, 4.5, 4.4, 20.0], backgroundColor: "#d97706" }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top", labels: { font: { size: 11 } } },
+          tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, max: 100, ticks: { callback: v => v + "%" }, grid: { color: "#f1f5f9" } }
+        }
+      }
+    });
+
+    charts.publisher = new Chart(document.getElementById("publisherCompareChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["A (58/67)", "B (63/70)", "C (55/61)", "D (57/65)", "E (55/62)"],
+        datasets: [
+          { label: "전체 CT 반영률 (%)", data: [86.6, 90.0, 90.2, 87.7, 88.7], backgroundColor: "#0f766e", borderRadius: 5 },
+          { label: "Ⅳ단원 과제 비중 (%)", data: [32.8, 31.7, 40.0, 35.1, 32.7], backgroundColor: "#6366f1", borderRadius: 5 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top", labels: { font: { size: 11 } } },
+          tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" }, grid: { color: "#f1f5f9" } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 5. Framework Grid Filter
+    const badgeStyles = {
+      DP: "bg-sky-100 text-sky-800 border-sky-200",
+      MS: "bg-teal-100 text-teal-800 border-teal-200",
+      CP: "bg-indigo-100 text-indigo-800 border-indigo-200",
+      ST: "bg-amber-100 text-amber-800 border-amber-200"
+    };
+
+    function renderFramework(cat) {
+      const grid = document.getElementById("fw-grid");
+      const items = cat === "ALL" ? subElements : subElements.filter(s => s.cat === cat);
+      grid.innerHTML = items.map(s => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-1.5 hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${badgeStyles[s.cat]}">${s.code}</span>
+            <span class="text-xs font-mono font-bold text-slate-800">${s.val} (${s.pct}%)</span>
+          </div>
+          <div class="text-sm font-bold text-slate-900">${s.name} <span class="text-[11px] font-normal text-slate-500">· ${s.en}</span></div>
+          <p class="text-xs text-slate-600 leading-relaxed">${s.note}</p>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll(".fw-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fw-filter-btn").forEach(b => {
+          b.classList.remove("bg-teal-700", "text-white");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+        btn.classList.add("bg-teal-700", "text-white");
+        renderFramework(btn.getAttribute("data-cat"));
+      });
+    });
+    renderFramework("ALL");
+
+    // 6. Interactive Unit Selector
+    let activeUnitId = "IV";
+    function renderUnits() {
+      const sel = document.getElementById("unit-selector");
+      sel.innerHTML = unitDetails.map(u => `
+        <button data-unit="${u.id}" class="unit-btn rounded-xl px-3.5 py-2 text-xs font-semibold border transition-all ${u.id === activeUnitId ? "bg-teal-700 text-white border-teal-700 shadow-sm" : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"}">
+          ${u.label} (${u.tasks})
+        </button>
+      `).join("");
+
+      const u = unitDetails.find(x => x.id === activeUnitId);
+      document.getElementById("unit-detail-box").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-slate-900">${u.label}</h3>
+          <span class="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-full px-3 py-0.5">분석 과제 ${u.tasks}개</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="rounded-lg bg-white border border-slate-200 p-2.5 text-center"><div class="text-slate-500">DP 데이터</div><div class="font-bold text-sky-700 text-sm">${u.shares.DP}%</div></div>
+          <div class="rounded-lg bg-white border border-slate-200 p-2.5 text-center"><div class="text-slate-500">MS 모델링</div><div class="font-bold text-teal-700 text-sm">${u.shares.MS}%</div></div>
+          <div class="rounded-lg bg-white border border-slate-200 p-2.5 text-center"><div class="text-slate-500">CP 문제해결</div><div class="font-bold text-indigo-700 text-sm">${u.shares.CP}%</div></div>
+          <div class="rounded-lg bg-white border border-slate-200 p-2.5 text-center"><div class="text-slate-500">ST 시스템사고</div><div class="font-bold text-amber-700 text-sm">${u.shares.ST}%</div></div>
+        </div>
+        <div class="text-xs text-slate-700 leading-relaxed"><strong>상위 핵심 요소:</strong> ${u.top}</div>
+        <div class="text-xs text-slate-700 leading-relaxed"><strong>해석 포인트:</strong> ${u.insight}</div>
+        <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+          <div class="text-[11px] font-bold text-slate-500 mb-1">2022 개정 성취기준 (〈표 Ⅱ-2〉)</div>
+          ${u.standards.map(s => `<p class="text-xs text-slate-700 leading-relaxed">• ${s}</p>`).join("")}
+        </div>
+      `;
+
+      document.querySelectorAll(".unit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeUnitId = btn.getAttribute("data-unit");
+          renderUnits();
+        });
+      });
+    }
+    renderUnits();
+
+    // 7. Checklist with safe localStorage
+    const STORAGE_KEY = "ai_math_ct_review_2026_checks";
+    let checkedMap = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedMap = JSON.parse(saved);
+    } catch (e) { checkedMap = {}; }
+
+    function saveChecks() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap)); } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = checklistData.map(item => {
+        const done = Boolean(checkedMap[item.id]);
+        return `
+          <label class="flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer transition-all ${done ? "bg-teal-50/70 border-teal-200" : "bg-white border-slate-200 hover:bg-slate-50"}">
+            <input type="checkbox" data-check-id="${item.id}" ${done ? "checked" : ""} class="mt-0.5 w-4 h-4 accent-teal-700 shrink-0">
+            <span class="text-xs sm:text-sm leading-relaxed ${done ? "line-through text-slate-500" : "text-slate-800"}">${item.text}</span>
+          </label>
+        `;
+      }).join("");
+      const count = checklistData.filter(i => checkedMap[i.id]).length;
+      const pct = Math.round((count / checklistData.length) * 100);
+      document.getElementById("checklist-progress-bar").style.width = pct + "%";
+      document.getElementById("checklist-progress-text").textContent = `${count} / ${checklistData.length} 완료 (${pct}%)`;
+      container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          checkedMap[cb.getAttribute("data-check-id")] = cb.checked;
+          saveChecks();
+          renderChecklist();
+        });
+      });
+    }
+    document.getElementById("btn-reset-checklist").addEventListener("click", () => {
+      checkedMap = {};
+      saveChecks();
+      renderChecklist();
+      showToast("체크리스트를 초기화했습니다.");
+    });
+    renderChecklist();
+
+    // 8. Copyable Prompt Cards
+    const pContainer = document.getElementById("prompt-cards");
+    pContainer.innerHTML = promptCards.map((p, i) => `
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-teal-800">${p.tag}</span>
+          <button data-p-idx="${i}" class="copy-p-btn text-[11px] font-semibold text-slate-600 hover:text-teal-700">복사</button>
+        </div>
+        <p class="text-xs text-slate-700 leading-relaxed">${p.text}</p>
+      </div>
+    `).join("");
+    document.querySelectorAll(".copy-p-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        copyText(promptCards[Number(btn.getAttribute("data-p-idx"))].text, "수업 발문이 복사되었습니다.");
+      });
+    });
+
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
